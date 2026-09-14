@@ -1,4 +1,3 @@
-# LLM Evaluation Sequence in Software Engineering Tasks
 
 To conduct this study, we used the **SWE-bench** benchmark as the evaluation basis, avoiding the reproduction of the benchmarking process from scratch. The researchers responsible for the project maintain a public SWE-bench leaderboard, regularly updated as new models are released. In this study, we used this leaderboard as a reference: [SWE-bench Leaderboard](https://livecodebench.github.io/leaderboard.html).
 
