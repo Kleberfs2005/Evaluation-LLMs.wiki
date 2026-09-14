@@ -60,7 +60,8 @@ Como o diretório contendo os patches extraídos já existe — com cada patch n
 
 O script `2mapear_base_commit.py` automatiza esse processo: lê os patches extraídos do diretório `/patches_extraidos`, deriva o `instance_id` de cada nome de arquivo, recupera as informações da instância correspondente no dataset do Hugging Face e gera o arquivo `mapeamento_commits.json`. Esse arquivo serve como índice mestre para a etapa subsequente de reconstrução do repositório e análise estática.
 
-> 📄 **Script utilizado:** `2mapear_base_commit.py`
+> 📄 **Script utilizado:** `2mapear_base_commit.py`<br>
+> 📄 **Artefato gerado(saída):** Criação da pasta/downloads patches = "./patches_extraidos"
 
 ---
 
