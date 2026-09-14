@@ -41,6 +41,7 @@ Consequentemente, a etapa de pré-processamento exige a reconstrução do estado
 O script Python `1extracao01.py` executa a primeira etapa desse fluxo: processa os *patches* contidos em `all_preds-Verified-rag-gpt4.jsonl` e extrai os patches aplicáveis para o diretório `/patches_extraidos`. Esses patches extraídos são então utilizados na etapa subsequente para reconstruir o estado modificado do repositório.
 
 > 📄 **Script utilizado:** `1extracao01.py`
+> 📄 **Artefato gerado(saída):** `mapeamento_commits.json`
 
 ### Etapa 03 — Obtenção do Base Commit
 
