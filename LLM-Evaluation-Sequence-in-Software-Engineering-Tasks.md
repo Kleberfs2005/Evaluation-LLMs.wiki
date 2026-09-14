@@ -62,7 +62,7 @@ Since the directory containing the extracted patches already exists — with eac
 
 The `2mapear_base_commit.py` script automates this process: it reads the extracted patches from the `/patches_extraidos` directory, derives the `instance_id` from each filename, retrieves the corresponding instance information from the Hugging Face dataset, and generates the `mapeamento_commits.json` file. This file serves as a master index for the subsequent step of repository reconstruction and static analysis.
 
-> 📄 **Script used:** `2mapear_base_commit.py`
+> 📄 **Script used:** `2mapear_base_commit.py` <br>
 > 📄 **Output artifact:** extracted patches folder "./patches_extraidos"
 
 ---
