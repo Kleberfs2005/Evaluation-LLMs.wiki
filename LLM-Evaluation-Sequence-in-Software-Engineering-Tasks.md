@@ -39,7 +39,7 @@ Consequently, the preprocessing step requires the reconstruction of the reposito
 
 The Python script `1extracao01.py` executes the first step of this workflow: it processes the patches contained in `all_preds-Verified-rag-gpt4.jsonl` and extracts the applicable patches to the `/patches_extraidos` directory. These extracted patches are then used in the subsequent step to reconstruct the modified state of the repository.
 
-> 📄 **Script used:** `1extracao01.py`
+> 📄 **Script used:** `1extracao01.py`\\
 > 📄 **Generated artifact (output):** `mapeamento_commits.json`
 
 ### Step 03 — Obtaining the Base Commit
