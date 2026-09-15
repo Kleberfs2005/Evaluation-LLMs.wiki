@@ -110,7 +110,7 @@ The resulting files are stored on the `G:` drive, maintaining a structured copy 
 
 - `metricas_swebench.json`
 
-> 📄 **Script used:** `DT03-Export-Final`
+> 📄 **Script used:** `DT03-Export.py`
 
 ---
 
@@ -136,7 +136,12 @@ The `system_prompt` establishes the criteria used in the evaluation, including s
 
 The script also performs a matching validation between the predictions and the dataset: instances whose `instance_id` is not found are ignored and tallied in the final report, alongside the total number of processed lines and payloads effectively generated. Thus, `concatenar04-claude.py` does not directly execute the LLM evaluation — its function is to prepare and structure, in a reproducible manner, the set of inputs that will be submitted to the evaluator model in the next step.
 
-> 📄 **Script used:** `Concatenar-05.py`
+> 📄 **Script used:** `concatenar04-claude.py.py` <br>
+> 📄 **Output artifact:** `evaluation_payload.jsonl`
+
+> **Methodological transparency note:** The text of the `system_prompt` used in the LLM-as-a-Judge evaluation was refined with the assistance of the Claude language model (Anthropic), used as a support tool for drafting and clarifying the evaluation criteria. The definition of the judgment criteria, the validation of the final prompt, and the interpretation of the results remained the responsibility of the researchers.
+
+
 
 ### Step 07 — Semantic Evaluation with LLM-as-a-Judge
 
