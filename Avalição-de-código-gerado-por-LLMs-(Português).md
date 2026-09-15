@@ -1,6 +1,6 @@
 # Sequência de Avaliação de LLMs em Tarefas de Engenharia de Software
 
-Para conduzir este estudo, utilizamos o benchmark **SWE-bench** como base de avaliação, evitando a reprodução do processo de benchmarking do zero. Os pesquisadores responsáveis pelo projeto mantêm uma tabela de classificação (*leaderboard*) pública do SWE-bench, atualizada regularmente à medida que novos modelos são lançados. Neste estudo, utilizamos esse leaderboard como referência: [SWE-bench Leaderboard](https://livecodebench.github.io/leaderboard.html).
+Para conduzir este estudo, utilizamos o benchmark **SWE-bench** como base de avaliação, evitando a reprodução do processo de benchmarking do zero. Os pesquisadores responsáveis pelo projeto mantêm uma tabela de classificação (*leaderboard*) pública do SWE-bench, atualizada regularmente à medida que novos modelos são lançados. Neste estudo, utilizamos esse leaderboard como referência: [SWE-bench Leaderboard][https://www.swebench.com/].
 
 <a id="topo"></a>
 
@@ -69,6 +69,7 @@ O script `2mapear_base_commit.py` automatiza esse processo: lê os patches extra
 ## Fase 2: Processamento Estático em Lote
 
 ### Etapa 04 — Orquestração e Análise Estática com SonarQube
+[⬆️ Voltar ao topo](#topo)
 
 Para processar as 500 instâncias e enviá-las ao SonarQube, foi necessário orquestrar as etapas de clonagem do repositório, checkout do commit-base, aplicação do patch e invocação do SonarScanner. Antes da execução do script de automação (`DT02-Sonar.py`), foram identificados dois pré-requisitos técnicos obrigatórios relacionados à infraestrutura do SonarQube:
 
@@ -91,6 +92,7 @@ Os resultados das análises são processados e armazenados pelo SonarQube no **P
 > ⏱️ **Nota de desempenho:** na primeira versão do script `DT02-Sonar.py`, a análise das 500 instâncias consumiu aproximadamente 125 horas de processamento contínuo. Esse tempo pode variar conforme o hardware utilizado e a velocidade da conexão de rede (acesso à internet).
 
 ### Etapa 05 — Exportação das Métricas do SonarQube
+[⬆️ Voltar ao topo](#topo)
 
 Após a conclusão das análises das 500 instâncias, o script `DT03-Export.py` é responsável pela consolidação e exportação das métricas obtidas.
 
@@ -114,6 +116,7 @@ Os arquivos resultantes são armazenados na unidade `G:`, mantendo uma cópia es
 ## Fase 3: Execução do LLM-as-a-Judge
 
 ### Etapa 06 — Preparação dos Prompts para Avaliação LLM-as-a-Judge
+[⬆️ Voltar ao topo](#topo)
 
 Após a análise estática realizada pelo SonarQube, inicia-se a etapa de avaliação semântica dos patches gerados pelas LLMs. O script `concatenar04-claude.py` é responsável por preparar os dados e construir os prompts que serão utilizados posteriormente pelo LLM-as-a-Judge.
 
@@ -137,6 +140,7 @@ O script também realiza uma validação de correspondência entre as prediçõe
 
 
 ### Etapa 07 — Avaliação Semântica com LLM-as-a-Judge
+[⬆️ Voltar ao topo](#topo)
 
 #### I. Estrutura de Persistência e Retomada da Execução
 
