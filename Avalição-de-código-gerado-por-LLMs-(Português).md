@@ -80,7 +80,10 @@ Em concordância com a metodologia estabelecida na Etapa 03, o parâmetro `-Dson
 
 Os resultados das análises são processados e armazenados pelo SonarQube no **PostgreSQL**. Após a conclusão da execução, os 500 projetos ficam disponíveis individualmente no dashboard local do SonarQube, permitindo a consulta e a extração das métricas de cada instância de forma independente.
 
-> 📄 **Script utilizado:** `DT02-Sonar-Vfinal.py`
+> 📄 **Script utilizado:** `DT02-Sonar.py`<br>
+> 📄 **Artefato de saída:**  folder "./workspace_repos"  <br>
+> 📄 **Artefato de saída:**  folder "./cache_repos_mirror" <br>
+> 📄 **Artefato de saída:**  progresso_sonar.json" <br>
 
 
 > ⏱️ **Nota de desempenho:** na primeira versão do script `DT02-Sonar.py`, a análise das 500 instâncias consumiu aproximadamente 125 horas de processamento contínuo. Esse tempo pode variar conforme o hardware utilizado e a velocidade da conexão de rede (acesso à internet).
