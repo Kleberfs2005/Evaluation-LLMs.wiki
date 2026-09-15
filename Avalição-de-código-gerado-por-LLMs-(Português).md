@@ -128,8 +128,12 @@ O `system_prompt` estabelece os critérios utilizados na avaliação, incluindo 
 
 O script também realiza uma validação de correspondência entre as predições e o dataset: instâncias cujo `instance_id` não seja encontrado são ignoradas e contabilizadas no relatório final, junto com o número total de linhas processadas e de payloads efetivamente gerados. Dessa forma, o `concatenar04-claude.py` não executa diretamente a avaliação pelo LLM — sua função é preparar e estruturar, de maneira reproduzível, o conjunto de entradas que será submetido ao modelo avaliador na etapa seguinte.
 
-> 📄 **Script utilizado:** `Concatenar-05.py` <br>
+> 📄 **Script utilizado:** `concatenar04-claude.py` <br>
 > 📄 **Artefato de saída:** evaluation_payload.jsonl'
+
+
+> **Nota de transparência metodológica:** o texto do `system_prompt` utilizado na avaliação LLM-as-a-Judge foi refinado com o auxílio do modelo de linguagem Claude (Anthropic), utilizado como ferramenta de apoio à redação e à clareza dos critérios de avaliação. A definição dos critérios de julgamento, a validação do prompt final e a interpretação dos resultados permaneceram sob responsabilidade dos pesquisadores.
+
 
 ### Etapa 07 — Avaliação Semântica com LLM-as-a-Judge
 
