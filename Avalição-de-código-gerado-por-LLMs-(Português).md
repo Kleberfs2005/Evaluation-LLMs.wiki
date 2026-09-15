@@ -1,6 +1,6 @@
 # Sequência de Avaliação de LLMs em Tarefas de Engenharia de Software
 
-Para conduzir este estudo, utilizamos o benchmark **SWE-bench** como base de avaliação, evitando a reprodução do processo de benchmarking do zero. Os pesquisadores responsáveis pelo projeto mantêm uma tabela de classificação (*leaderboard*) pública do SWE-bench, atualizada regularmente à medida que novos modelos são lançados. Neste estudo, utilizamos esse leaderboard como referência:[SWE-bench Leaderboard](https://www.swebench.com/).
+Para conduzir este estudo, utilizamos o benchmark **SWE-bench** como base de avaliação, evitando a reprodução do processo de benchmarking do zero. Os pesquisadores responsáveis pelo projeto mantêm uma tabela de classificação (*leaderboard*) pública do SWE-bench, atualizada regularmente à medida que novos modelos são lançados. Neste estudo, utilizamos esse leaderboard como referência: [SWE-bench Leaderboard](https://www.swebench.com/).
 
 <a id="topo"></a>
 
