@@ -286,4 +286,4 @@ O script responsável pelo processamento percorre as 500 instâncias de `evaluat
 O resultado desse processamento constitui a base para a consolidação das métricas semânticas e da análise multidimensional dos patches gerados pelas LLMs.
 
 > 📄 **Script utilizado:** `processar_metricas.py` <br>
-> 📄 **Artefato gerado(saída):** 'etricas_estruturais_extraidas.jsonl'
+> 📄 **Artefato gerado(saída):** `metricas_estruturais_extraidas.jsonl´
