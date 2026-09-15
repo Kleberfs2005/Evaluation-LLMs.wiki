@@ -86,6 +86,7 @@ Os resultados das análises são processados e armazenados pelo SonarQube no **P
 > 📄 **Artefato de saída:**  progresso_sonar.json" <br>
 
 
+
 > ⏱️ **Nota de desempenho:** na primeira versão do script `DT02-Sonar.py`, a análise das 500 instâncias consumiu aproximadamente 125 horas de processamento contínuo. Esse tempo pode variar conforme o hardware utilizado e a velocidade da conexão de rede (acesso à internet).
 
 ### Etapa 05 — Exportação das Métricas do SonarQube
@@ -105,7 +106,7 @@ Os arquivos resultantes são armazenados na unidade `G:`, mantendo uma cópia es
 - `metricas_swebench.csv`
 - `metricas_swebench.json`
 
-> 📄 **Script utilizado:** `DT03-Export-Final`
+> 📄 **Script utilizado:** `DT03-Export.py`
 
 ---
 
@@ -127,7 +128,8 @@ O `system_prompt` estabelece os critérios utilizados na avaliação, incluindo 
 
 O script também realiza uma validação de correspondência entre as predições e o dataset: instâncias cujo `instance_id` não seja encontrado são ignoradas e contabilizadas no relatório final, junto com o número total de linhas processadas e de payloads efetivamente gerados. Dessa forma, o `concatenar04-claude.py` não executa diretamente a avaliação pelo LLM — sua função é preparar e estruturar, de maneira reproduzível, o conjunto de entradas que será submetido ao modelo avaliador na etapa seguinte.
 
-> 📄 **Script utilizado:** `Concatenar-05.py`
+> 📄 **Script utilizado:** `Concatenar-05.py` <br>
+> 📄 **Artefato de saída:** evaluation_payload.jsonl'
 
 ### Etapa 07 — Avaliação Semântica com LLM-as-a-Judge
 
