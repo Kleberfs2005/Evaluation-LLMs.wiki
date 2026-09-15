@@ -1,8 +1,7 @@
 # Sequência de Avaliação de LLMs em Tarefas de Engenharia de Software
-
+<a id="topo"></a>
 Para conduzir este estudo, utilizamos o benchmark **SWE-bench** como base de avaliação, evitando a reprodução do processo de benchmarking do zero. Os pesquisadores responsáveis pelo projeto mantêm uma tabela de classificação (*leaderboard*) pública do SWE-bench, atualizada regularmente à medida que novos modelos são lançados. Neste estudo, utilizamos esse leaderboard como referência: [SWE-bench Leaderboard](https://www.swebench.com/).
 
-<a id="topo"></a>
 
 ---
 
@@ -30,6 +29,7 @@ O arquivo `all_preds.jsonl` consiste em objetos JSON, com um objeto de previsão
 No contexto do SWE-bench, o modelo recebe uma *issue* de software juntamente com a base de código correspondente e deve gerar um *patch* que resolva o problema. Portanto, o campo `model_patch` fornece as alterações de código geradas pelo modelo no formato diff, e não o código-fonte completo dos arquivos modificados.
 
 ### Etapa 02 — Extração dos Patches
+[⬆️ Voltar ao topo](#topo)
 
 Esta etapa envolve a extração das alterações de código geradas pelo LLM durante o benchmark SWE-bench Verified, para posterior análise estática com **SonarQube** e **Understand**.
 
@@ -45,6 +45,7 @@ O script Python `1extracao01.py` executa a primeira etapa desse fluxo: processa 
 > 📄 **Artefato gerado(saída):** `mapeamento_commits.json`
 
 ### Etapa 03 — Obtenção do Base Commit
+[⬆️ Voltar ao topo](#topo)
 
 O conjunto de dados *Verified* avaliado neste estudo, correspondente às previsões contidas em `all_preds-Verified-rag-gpt4.jsonl`, está associado ao dataset [`SWE-bench/SWE-bench_Verified`](https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified), hospedado no Hugging Face.
 
@@ -200,6 +201,7 @@ Assim, o arquivo `evaluation_results.jsonl` representa a saída desta etapa, con
 ## Fase 4: Análise Estatística Multidimensional
 
 ### Etapa 08 — Traduzindo a Análise Semântica em Dados Estatísticos
+[⬆️ Voltar ao topo](#topo)
 
 #### Análise Semântica
 
@@ -283,4 +285,5 @@ O script responsável pelo processamento percorre as 500 instâncias de `evaluat
 
 O resultado desse processamento constitui a base para a consolidação das métricas semânticas e da análise multidimensional dos patches gerados pelas LLMs.
 
-> 📄 **Script utilizado:** `processar_metricas.py`
+> 📄 **Script utilizado:** `processar_metricas.py` <br>
+> 📄 **Artefato gerado(saída):** metricas_estruturais_extraidas.jsonl
