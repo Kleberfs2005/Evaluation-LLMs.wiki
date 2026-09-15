@@ -85,6 +85,8 @@ The analysis results are processed and stored by SonarQube in **PostgreSQL**. Up
 
 > 📄 **Script used:** `DT02-Sonar-Vfinal.py`
 
+> ⏱️ **Performance note:** In the first version of the `DT02-Sonar.py` script, the analysis of the 500 instances took approximately 125 hours of continuous processing. This time may vary depending on the hardware used and network connection speed (internet access).
+
 ### Step 05 — Exporting SonarQube Metrics
 
 Following the completion of the analyses for the 500 instances, the `DT03-Export.py` script is responsible for the consolidation and export of the obtained metrics.
