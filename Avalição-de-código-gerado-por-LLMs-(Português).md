@@ -2,6 +2,7 @@
 
 Para conduzir este estudo, utilizamos o benchmark **SWE-bench** como base de avaliação, evitando a reprodução do processo de benchmarking do zero. Os pesquisadores responsáveis pelo projeto mantêm uma tabela de classificação (*leaderboard*) pública do SWE-bench, atualizada regularmente à medida que novos modelos são lançados. Neste estudo, utilizamos esse leaderboard como referência: [SWE-bench Leaderboard](https://livecodebench.github.io/leaderboard.html).
 
+<a id="topo"></a>
 
 ---
 
