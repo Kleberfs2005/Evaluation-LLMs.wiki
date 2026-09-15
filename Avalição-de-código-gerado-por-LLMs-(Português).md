@@ -82,6 +82,9 @@ Os resultados das análises são processados e armazenados pelo SonarQube no **P
 
 > 📄 **Script utilizado:** `DT02-Sonar-Vfinal.py`
 
+
+> ⏱️ **Nota de desempenho:** na primeira versão do script `DT02-Sonar.py`, a análise das 500 instâncias consumiu aproximadamente 125 horas de processamento contínuo. Esse tempo pode variar conforme o hardware utilizado e a velocidade da conexão de rede (acesso à internet).
+
 ### Etapa 05 — Exportação das Métricas do SonarQube
 
 Após a conclusão das análises das 500 instâncias, o script `DT03-Export.py` é responsável pela consolidação e exportação das métricas obtidas.
