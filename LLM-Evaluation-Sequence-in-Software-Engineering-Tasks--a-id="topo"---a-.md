@@ -1,4 +1,3 @@
-<a id="topo"></a>
 To conduct this study, we used the **SWE-bench** benchmark as the evaluation basis, avoiding the reproduction of the benchmarking process from scratch. The researchers responsible for the project maintain a public SWE-bench leaderboard, regularly updated as new models are released. In this study, we used this leaderboard as a reference: [SWE-bench Leaderboard](https://www.swebench.com/)
 
 ---
@@ -203,8 +202,8 @@ The criteria defined in the `system_prompt` cover semantic correctness, side eff
 
 Thus, the `evaluation_results.jsonl` file represents the output of this step, containing the LLM's structured judgments associated with the respective `instance_id`s.
 
-> 📄 **Script used:** `run3_evaluation.py`
-
+> 📄 **Script used:** `run3_evaluation.py` <br>
+> 📄 **Output artifact:** `evaluation_results.jsonl
 ---
 
 ## Phase 4: Multidimensional Statistical Analysis
