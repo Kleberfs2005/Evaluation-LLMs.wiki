@@ -86,7 +86,7 @@ In accordance with the methodology established in Step 03, the `-Dsonar.inclusio
 
 The analysis results are processed and stored by SonarQube in **PostgreSQL**. Upon execution completion, the 500 projects become individually available on the local SonarQube dashboard, allowing for the querying and extraction of metrics for each instance independently.
 
-> 📄 **Script used:** `DT02-Sonar-Vfinal.py`<br>
+> 📄 **Script used:** `DT02-Sonar.py`<br>
 > 📄 **Output artifact:**  folder "./workspace_repos" <br>
 > 📄 **Output artifact:**  folder "./cache_repos_mirror" <br>
 > 📄 **Output artifact:**  progresso_sonar.json" <br>
