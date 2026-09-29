@@ -324,33 +324,28 @@ Este script atua como um *pipeline* de integração (ETL), consolidando as métr
 > 📄 **Script de execução:** `consolidar_valor.py` <br>
 > 📄 **Artefato gerado(saída):** `matriz_consolidada.csv´
 
-## Etapa 10: Testes Estatísticos e Análise de Normalidade (Shapiro-Wilk)
+
+## Etapa 10 - Testes de Normalidade (Shapiro-Wilk) e Estatísticos
 [⬆️ Voltar ao topo](#topo)
 
-A execução deste script consolida a análise estatística multivariada e os testes de hipótese, avaliando a capacidade preditiva das métricas em relação à eficácia funcional do *patch* (mensurada pelo indicador `pass@1`).
+Este script aplica os testes estatísticos na matriz de dados consolidada. Sua função no *pipeline* é avaliar a distribuição dos dados e computar a correlação das métricas independentes (estruturais e semânticas) com a variável dependente binária que indica o sucesso funcional do *patch* (`pass@1`).
 
-### 1. Resultados da Avaliação de Correlação
+### Fluxo de Processamento do Script
 
-O processamento dos dados revela uma divergência empírica acentuada entre o valor analítico do código tradicional (análise estática) e o da análise semântica:
+1. **Validação e Log de Desbalanceamento da Amostra:**
+* O código calcula a proporção exata de sucesso dividindo as instâncias resolvidas pelo total avaliado (`n_resolvidas` / `n_total`).
+* Como mecanismo de controle, o script emite um alerta no console (`[Nota de limitação]`) informando o desbalanceamento das classes (sucesso vs. falha). Este passo serve para balizar as parametrizações da modelagem preditiva futura, com referência direta à seção 4.6 do artigo.
 
-* **Métricas Estruturais (SonarQube):** Nenhuma variável estrutural isolada (como complexidade cognitiva, volume de linhas de código ou violações) demonstrou correlação estatisticamente significativa com o indicador `pass@1` ($p > 0.05$).
-* **Métricas Semânticas (LLM-as-a-Judge):** Em contrapartida, todas as três variáveis semânticas avaliadas (`M_profundidade`, `M_integridade` e `M_defesa`) validaram a hipótese alternativa, apresentando correlação estatisticamente significativa com o sucesso do *patch* ($p < 0.05$).
 
-**Conclusão Empírica:** Os resultados comprovam que a avaliação semântica do raciocínio e da estratégia de solução gerada pelo modelo (LLM) é um preditor muito mais robusto e determinante para a resolução da *issue* do que as métricas tradicionais focadas no tamanho ou na complexidade estrutural do código alterado.
+2. **Seleção e Filtro de *Features*:**
+* O script sanitiza o *dataframe* para manter apenas as variáveis de interesse para o teste estatístico.
+* **Inclusões:** Isola as três métricas semânticas (`M_profundidade`, `M_integridade` e `M_defesa`) e as métricas estruturais `sqale_index` e `violations` (utilizadas tecnicamente como *proxies* no experimento).
+* **Exclusões:** Remove as colunas de `code_smells` e `bugs` da estrutura de dados antes do processamento matemático.
 
-### 2. Controle de Qualidade e Limitações da Amostra
 
-Antes de executar a suíte de testes estatísticos, o script afere a distribuição das classes de saída:
-
-* **Cálculo de Proporção:** O código calcula de forma exata a taxa de sucesso dividindo as instâncias resolvidas pelo volume total da amostra (`n_resolvidas` / `n_total`).
-* **Alerta de Desbalanceamento:** Devido à assimetria da distribuição entre *patches* que passaram e falharam nos testes, o script dispara um alerta no console (`[Nota de limitação]`). Este *log* mapeia diretamente para a discussão documentada na **Seção 4.6 do artigo**, servindo como salvaguarda técnica. O viés de desbalanceamento de classes é um fator crítico que influencia tanto a robustez dos testes de hipótese atuais quanto o design da modelagem preditiva subsequente.
-
-### 3. Refatoração do Pipeline de Métricas (Engenharia de Features)
-
-Para esta etapa, o conjunto de *features* provenientes da análise estática sofreu a seguinte modificação em relação às iterações anteriores:
-
-* **Métricas removidas:** `code_smells` e `bugs` (descontinuadas por falta de aderência preditiva neste escopo).
-* **Métricas incluídas/mantidas:** `sqale_index` e `violations`. Estas variáveis foram introduzidas formalmente no *dataset* para atuar como *proxies* de Esforço de Manutenibilidade e Índice de Problemas, respectivamente.
+3. **Execução dos Testes Matemáticos:**
+* **Teste de Shapiro-Wilk:** O algoritmo aplica o teste de Shapiro para aferir a normalidade da distribuição dos dados de cada métrica selecionada.
+* **Análise de Correlação e Valor-p:** O script cruza cada métrica individualmente com o identificador `pass@1`. O objetivo da rotina é calcular a correlação e extrair o valor-p (\(p-value\)) de cada variável, estruturando a base numérica que será exportada ou plotada para a análise final do experimento (identificação de \(p < 0.05\)).
 
 > 📄 **Script de execução:** `CalcNormal-Spearma.py` <br>
 > 📄 **Artefato gerado(saída):** `matriz_correlação_spearman.csv´, `matriz_p_values_spearman.csv´ e `figura hotmap.png´
