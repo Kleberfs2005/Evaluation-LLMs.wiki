@@ -351,6 +351,7 @@ Este script aplica os testes estatísticos na matriz de dados consolidada. Sua f
 
 
 ## Etapa 11: Análise Multidimensional e Modelagem Preditiva
+[⬆️ Voltar ao topo](#topo)
 
 Este script atua como um validador confirmatório. Sua função no *pipeline* é implementar um modelo de Regressão Logística Binária para estimar a probabilidade de sucesso funcional do *patch* gerado pela IA (`pass@1`), baseando-se em um subconjunto otimizado de variáveis independentes.
 
