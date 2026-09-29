@@ -330,20 +330,18 @@ Este script atua como um *pipeline* de integração (ETL), consolidando as métr
 
 Este script aplica os testes estatísticos na matriz de dados consolidada. Sua função no *pipeline* é avaliar a distribuição dos dados e computar a correlação das métricas independentes (estruturais e semânticas) com a variável dependente binária que indica o sucesso funcional do *patch* (`pass@1`).
 
-### Fluxo de Processamento do Script
-
-1. **Validação e Log de Desbalanceamento da Amostra:**
+### 1. **Validação e Log de Desbalanceamento da Amostra:**
 * O código calcula a proporção exata de sucesso dividindo as instâncias resolvidas pelo total avaliado (`n_resolvidas` / `n_total`).
 * Como mecanismo de controle, o script emite um alerta no console (`[Nota de limitação]`) informando o desbalanceamento das classes (sucesso vs. falha). Este passo serve para balizar as parametrizações da modelagem preditiva futura, com referência direta à seção 4.6 do artigo.
 
 
-2. **Seleção e Filtro de *Features*:**
+### 2. **Seleção e Filtro de *Features*:**
 * O script sanitiza o *dataframe* para manter apenas as variáveis de interesse para o teste estatístico.
 * **Inclusões:** Isola as três métricas semânticas (`M_profundidade`, `M_integridade` e `M_defesa`) e as métricas estruturais `sqale_index` e `violations` (utilizadas tecnicamente como *proxies* no experimento).
 * **Exclusões:** Remove as colunas de `code_smells` e `bugs` da estrutura de dados antes do processamento matemático.
 
 
-3. **Execução dos Testes Matemáticos:**
+### 3. **Execução dos Testes Matemáticos:**
 * **Teste de Shapiro-Wilk:** O algoritmo aplica o teste de Shapiro para aferir a normalidade da distribuição dos dados de cada métrica selecionada.
 * **Análise de Correlação e Valor-p:** O script cruza cada métrica individualmente com o identificador `pass@1`. O objetivo da rotina é calcular a correlação e extrair o valor-p (\(p-value\)) de cada variável, estruturando a base numérica que será exportada ou plotada para a análise final do experimento (identificação de \(p < 0.05\)).
 
