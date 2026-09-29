@@ -1,5 +1,6 @@
 ## Etapa 09: Processamento e Consolidação de Métricas
 [⬆️ Voltar ao topo](#topo)
+[Etapa_09](Etapa 09: Configurações extras)
 
 
 Este script atua como um *pipeline* de integração (ETL), consolidando as métricas provenientes de três dimensões de avaliação distintas — estrutural, semântica e funcional — em uma matriz tabular padronizada e otimizada para análise estatística multivariada.
