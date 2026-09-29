@@ -41,7 +41,7 @@ Consequentemente, a etapa de pré-processamento exige a reconstrução do estado
 
 O script Python `1extracao01.py` executa a primeira etapa desse fluxo: processa os *patches* contidos em `all_preds-Verified-rag-gpt4.jsonl` e extrai os patches aplicáveis para o diretório `/patches_extraidos`. Esses patches extraídos são então utilizados na etapa subsequente para reconstruir o estado modificado do repositório.
 
-> 📄 **Script utilizado:** `1extracao01.py` <br>
+> 📄 **Script de execução:** `1extracao01.py` <br>
 > 📄 **Artefato gerado(saída):** `mapeamento_commits.json`
 
 ### Etapa 03 — Obtenção do Base Commit
@@ -62,7 +62,7 @@ Como o diretório contendo os patches extraídos já existe — com cada patch n
 
 O script `2mapear_base_commit.py` automatiza esse processo: lê os patches extraídos do diretório `/patches_extraidos`, deriva o `instance_id` de cada nome de arquivo, recupera as informações da instância correspondente no dataset do Hugging Face e gera o arquivo `mapeamento_commits.json`. Esse arquivo serve como índice mestre para a etapa subsequente de reconstrução do repositório e análise estática.
 
-> 📄 **Script utilizado:** `2mapear_base_commit.py`<br>
+> 📄 **Script de execução:** `2mapear_base_commit.py`<br>
 > 📄 **Artefato gerado(saída):** Criação da pasta/downloads patches = "./patches_extraidos"
 
 ---
@@ -83,7 +83,7 @@ Em concordância com a metodologia estabelecida na Etapa 03, o parâmetro `-Dson
 
 Os resultados das análises são processados e armazenados pelo SonarQube no **PostgreSQL**. Após a conclusão da execução, os 500 projetos ficam disponíveis individualmente no dashboard local do SonarQube, permitindo a consulta e a extração das métricas de cada instância de forma independente.
 
-> 📄 **Script utilizado:** `DT02-Sonar.py`<br>
+> 📄 **Script de execução:** `DT02-Sonar.py`<br>
 > 📄 **Artefato de saída:**  folder "./workspace_repos"  <br>
 > 📄 **Artefato de saída:**  folder "./cache_repos_mirror" <br>
 > 📄 **Artefato de saída:**  progresso_sonar.json" <br>
@@ -110,7 +110,7 @@ Os arquivos resultantes são armazenados na unidade `G:`, mantendo uma cópia es
 - `metricas_swebench.csv`
 - `metricas_swebench.json`
 
-> 📄 **Script utilizado:** `DT03-Export.py`
+> 📄 **Script de execução:** `DT03-Export.py`
 
 ---
 
@@ -133,7 +133,7 @@ O `system_prompt` estabelece os critérios utilizados na avaliação, incluindo 
 
 O script também realiza uma validação de correspondência entre as predições e o dataset: instâncias cujo `instance_id` não seja encontrado são ignoradas e contabilizadas no relatório final, junto com o número total de linhas processadas e de payloads efetivamente gerados. Dessa forma, o `concatenar04-claude.py` não executa diretamente a avaliação pelo LLM — sua função é preparar e estruturar, de maneira reproduzível, o conjunto de entradas que será submetido ao modelo avaliador na etapa seguinte.
 
-> 📄 **Script utilizado:** `concatenar04-claude.py` <br>
+> 📄 **Script de execução:** `concatenar04-claude.py` <br>
 > 📄 **Artefato de saída:** evaluation_payload.jsonl'
 
 
@@ -193,7 +193,7 @@ Os critérios definidos no `system_prompt` abrangem correção semântica, efeit
 
 Assim, o arquivo `evaluation_results.jsonl` representa a saída desta etapa, contendo os julgamentos estruturados do LLM associados aos respectivos `instance_id`.
 
-> 📄 **Script utilizado:** `run3_evaluation.py` <br>
+> 📄 **Script de execução:** `run3_evaluation.py` <br>
 > 📄 **Artefato gerado(saída):** `evaluation_results.jsonl`
 
 ---
@@ -285,14 +285,13 @@ O script responsável pelo processamento percorre as 500 instâncias de `evaluat
 
 O resultado desse processamento constitui a base para a consolidação das métricas semânticas e da análise multidimensional dos patches gerados pelas LLMs.
 
-> 📄 **Script utilizado:** `processar_metricas.py` <br>
+> 📄 **Script de execução:** `processar_metricas.py` <br>
 > 📄 **Artefato gerado(saída):** `metricas_estruturais_extraidas.jsonl´
 
 
 ## Etapa 09: Processamento e Consolidação de Métricas
 [⬆️ Voltar ao topo](#topo)
 
-**Script de execução:** `consolidar_valor.py`
 
 Este script atua como um *pipeline* de integração (ETL), consolidando as métricas provenientes de três dimensões de avaliação distintas — estrutural, semântica e funcional — em uma matriz tabular padronizada e otimizada para análise estatística multivariada.
 
@@ -322,5 +321,5 @@ Este script atua como um *pipeline* de integração (ETL), consolidando as métr
 * Realiza o *casting* final para padronização dos tipos numéricos (inteiros e pontos flutuantes) e persiste o *dataset* unificado.
 * **Saída:** `matriz_consolidada.csv`
 
-> 📄 **Script utilizado:** `consolidar_valor.py` <br>
+> 📄 **Script de execução:** `consolidar_valor.py` <br>
 > 📄 **Artefato gerado(saída):** `matriz_consolidada.csv´
