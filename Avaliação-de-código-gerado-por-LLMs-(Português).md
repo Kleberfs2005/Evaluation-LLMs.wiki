@@ -350,36 +350,36 @@ Este script aplica os testes estatísticos na matriz de dados consolidada. Sua f
 > 📄 **Artefato gerado(saída):** `matriz_correlação_spearman.csv´, `matriz_p_values_spearman.csv´ e `figura hotmap.png´
 
 
-## Etapa 11: Análise Multidimensional
+## Etapa 11: Análise Multidimensional e Modelagem Preditiva
 
-**Script de execução:** Baseado na fonte `Final-Analis-semant-py.txt`
+Este script atua como um validador confirmatório. Sua função no *pipeline* é implementar um modelo de Regressão Logística Binária para estimar a probabilidade de sucesso funcional do *patch* gerado pela IA (`pass@1`), baseando-se em um subconjunto otimizado de variáveis independentes.
 
-**Objetivo Técnico:**
-O script implementa as rotinas computacionais para as análises estatísticas de normalidade e correlação (Etapas 2 e 3 da Fase 4 do experimento). O processamento cruza a base de métricas estruturais do código com os resultados das métricas semânticas e funcionais.
-
-#### Fluxo de Execução (*Pipeline*)
-
-1. **Ingestão de Dados e Separação de Variáveis:**
-* Carrega o conjunto de dados a partir de `matriz_consolidada.csv`.
-* Realiza o *split* das colunas mapeando as *features* em dois vetores:
-* **Variáveis contínuas:** `cognitive_complexity`, `complexity`, `ncloc`, `sqale_index`, `violations`.
-* **Variáveis ordinais/binárias:** `pass@1`, `M_profundidade`, `M_integridade`, `M_defesa`.
+### 1. **Transformação e Engenharia de *Features*:**
+* Aplica a transformação matemática `log1p` sobre os vetores das variáveis contínuas (`cognitive_complexity` e `ncloc`). Esta etapa é necessária para comprimir a escala dos dados, atenuar a assimetria (impacto de *outliers*) e mitigar efeitos de multicolinearidade antes da regressão.
 
 
-* Executa a contagem percentual das instâncias resolvidas (flag `pass@1`) e registra um *log* no console documentando o fator de desbalanceamento da amostra.
+### 2. **Seleção de Variáveis e Definição do Modelo:**
+* O algoritmo parametriza o modelo preditivo com exatamente 4 *features*: `M_profundidade`, `M_defesa`, `cognitive_complexity_log` e `ncloc_log`.
+* Realiza o descarte programático de variáveis que apresentam alta redundância estrutural ou que induzem à separação quase-perfeita (*quasi-complete separation*) dos dados (ex: `M_integridade`), garantindo a convergência do estimador de Máxima Verossimilhança.
 
 
-2. **Teste de Normalidade (Shapiro-Wilk):**
-* Aplica a função do teste de Shapiro-Wilk iterativamente sobre o vetor de variáveis contínuas.
-* O algoritmo afere a distribuição dos dados (verificando a ausência de normalidade) para justificar de forma programática o chaveamento para a Correlação de Postos de Spearman (método não-paramétrico) nas etapas seguintes.
+### 3. **Avaliação Estatística e Ajuste Logístico:**
+* Processa o cálculo do Fator de Inflação da Variância (VIF) nas variáveis preditoras para validar matematicamente a ausência de colinearidade severa.
+* Instancia e ajusta o estimador da regressão logística (via módulo estatístico `sm.Logit`) e computa a matriz de Razão de Chances (*Odds Ratio*).
 
 
-3. **Cálculo das Matrizes Estatísticas:**
-* Processa a correlação bivariada utilizando o método de Spearman para todas as combinações de variáveis mapeadas.
-* Computa duas matrizes bidimensionais resultantes: a matriz de coeficientes de correlação ($\rho$) e a matriz de significância estatística correspondente (*p-values*).
+
+### Saídas Padrão (*Console Output*)
+
+Durante a execução, o script compila e exibe quatro blocos analíticos na saída padrão:
+
+* **Validação da Amostra (EPV):** Reporta a proporção exata de resoluções (`pass@1`) no *dataset* e computa o indicador *Events Per Variable* (EPV). Este cálculo avalia tecnicamente se o volume de instâncias da classe minoritária suporta o número de variáveis inseridas no modelo, sinalizando limites de confiabilidade.
+* **Diagnóstico de Colinearidade (Matriz VIF):** Renderiza uma tabela de VIF para cada preditor, classificando os índices em *thresholds* pré-definidos: `OK (<5)`, `Atenção (5–10)` ou `Problemático (≥10)`. O algoritmo anexa um laudo textual automático a esta saída.
+* **Sumário Estatístico (`resultado.summary()`):** Imprime o *dump* completo do modelo de regressão, expondo os coeficientes ajustados ($\beta$), o erro padrão, as estatísticas *z* e os p-valores (*p-values*) associados a cada variável do modelo.
+* **Matriz de Razão de Chances (*Odds Ratio*):** Exibe a inferência final sobre o peso de cada variável na resolução da *issue*, tabulando:
+* **Odds Ratio:** O exponencial do coeficiente computado ($e^\beta$);
+* **Intervalo de Confiança (95%):** Os limites probabilísticos inferior (2,5%) e superior (97,5%);
+* **P-valor:** O índice de significância isolado de cada *feature*.
 
 
-4. **Geração de Artefatos e *Logging* (*Output*):**
-* Persiste as matrizes calculadas em formato tabular nos arquivos `matriz_correlacao_spearman.csv` e `matriz_p_values_spearman.csv`.
-* Renderiza a matriz de correlação espacialmente e exporta o gráfico como `heatmap_correlacao.png`.
-* Ordena e imprime na saída padrão (console) o subconjunto de correlações atreladas diretamente à eficácia funcional (`pass@1`), aplicando um filtro visual para sinalizar quais variáveis atingiram o limiar de significância estatística estabelecido.
+> 📄 **Script de execução:** `Final2-3Analis-semant-py`
