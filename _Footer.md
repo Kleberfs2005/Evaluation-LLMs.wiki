@@ -2,8 +2,8 @@
 
 **Avaliação Multidimensional de Código Gerado por LLMs**
 
-[Início](Readme) ·
-[Avaliação Triaxial de código gerado por LLMs](Avalia%C3%A7%C3%A3o-de-c%C3%B3digo-gerado-por-LLMs)·
+[Início](wiki) ·
+[Avaliação Triaxial de código gerado por LLMs](Avalia%C3%A7%C3%A3o-de-c%C3%B3digo-gerado-por-LLMs-(Portugu%C3%AAs))·
 [Execução](Execução-do-Experimento) ·
 [Análise](Análise-Estatística)
 
