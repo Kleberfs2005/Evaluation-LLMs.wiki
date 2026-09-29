@@ -1,4 +1,4 @@
-#teste
+
 ## Etapa 09: Processamento e Consolidação de Métricas
 [⬆️ Voltar ao topo](#topo)
 [Etapa_09](Etapa 09: Configurações extras)
