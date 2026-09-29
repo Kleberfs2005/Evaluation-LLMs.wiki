@@ -290,6 +290,7 @@ O resultado desse processamento constitui a base para a consolidação das métr
 
 
 ## Etapa 09: Processamento e Consolidação de Métricas
+[⬆️ Voltar ao topo](#topo)
 
 **Script de execução:** `consolidar_valor.py`
 
@@ -322,3 +323,6 @@ Este script atua como um *pipeline* de integração (ETL), consolidando as métr
 5. **Exportação (*Output*)**
 * Realiza o *casting* final para padronização dos tipos numéricos (inteiros e pontos flutuantes) e persiste o *dataset* unificado.
 * **Saída:** `matriz_consolidada.csv`
+
+> 📄 **Script utilizado:** `consolidar_valor.py` <br>
+> 📄 **Artefato gerado(saída):** `matriz_consolidada.csv´
