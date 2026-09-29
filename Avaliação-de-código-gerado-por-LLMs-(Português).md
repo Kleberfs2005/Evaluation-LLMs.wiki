@@ -287,3 +287,38 @@ O resultado desse processamento constitui a base para a consolidação das métr
 
 > 📄 **Script utilizado:** `processar_metricas.py` <br>
 > 📄 **Artefato gerado(saída):** `metricas_estruturais_extraidas.jsonl´
+
+
+## Etapa 09: Processamento e Consolidação de Métricas
+
+**Script de execução:** `consolidar_valor.py`
+
+### Visão Geral
+
+Este script atua como um *pipeline* de integração (ETL), consolidando as métricas provenientes de três dimensões de avaliação distintas — estrutural, semântica e funcional — em uma matriz tabular padronizada e otimizada para análise estatística multivariada.
+
+### Fluxo de Execução (*Pipeline*)
+
+1. **Ingestão de Dados Estruturais (SonarQube)**
+* Carrega métricas de análise estática de código (e.g., complexidade cognitiva, *bugs*, *code smells*).
+* **Entrada:** `metricas_completas_swebench.csv`
+
+
+2. **Extração de Dados Semânticos (Avaliação via LLM)**
+* Realiza o *parsing* das inferências geradas, isolando as pontuações numéricas associadas às métricas heurísticas `M_profundidade`, `M_integridade` e `M_defesa`.
+* **Entrada:** `metricas_estruturais_extraidas.jsonl`
+
+
+3. **Mapeamento de Dados Funcionais (`pass@1`)**
+* Processa o artefato de validação dos testes funcionais. Aplica codificação binária (*boolean encoding*) para o status de resolução: `1` (resolvido com sucesso) e `0` (falha).
+* **Entrada:** Arquivo JSON de resultados de execução.
+
+
+4. **Junção (*Merge*) e Sanitização**
+* Executa um *inner join* entre os três conjuntos de dados utilizando `instance_id` como chave primária.
+* Promove a limpeza da base: retém exclusivamente as *features* numéricas de interesse do projeto e descarta registros incompletos ou inconsistentes (remoção de NAs).
+
+
+5. **Exportação (*Output*)**
+* Realiza o *casting* final para padronização dos tipos numéricos (inteiros e pontos flutuantes) e persiste o *dataset* unificado.
+* **Saída:** `matriz_consolidada.csv`
