@@ -348,3 +348,38 @@ Este script aplica os testes estatísticos na matriz de dados consolidada. Sua f
 
 > 📄 **Script de execução:** `CalcNormal-Spearma.py` <br>
 > 📄 **Artefato gerado(saída):** `matriz_correlação_spearman.csv´, `matriz_p_values_spearman.csv´ e `figura hotmap.png´
+
+
+## Etapa 11: Análise Multidimensional
+
+**Script de execução:** Baseado na fonte `Final-Analis-semant-py.txt`
+
+**Objetivo Técnico:**
+O script implementa as rotinas computacionais para as análises estatísticas de normalidade e correlação (Etapas 2 e 3 da Fase 4 do experimento). O processamento cruza a base de métricas estruturais do código com os resultados das métricas semânticas e funcionais.
+
+#### Fluxo de Execução (*Pipeline*)
+
+1. **Ingestão de Dados e Separação de Variáveis:**
+* Carrega o conjunto de dados a partir de `matriz_consolidada.csv`.
+* Realiza o *split* das colunas mapeando as *features* em dois vetores:
+* **Variáveis contínuas:** `cognitive_complexity`, `complexity`, `ncloc`, `sqale_index`, `violations`.
+* **Variáveis ordinais/binárias:** `pass@1`, `M_profundidade`, `M_integridade`, `M_defesa`.
+
+
+* Executa a contagem percentual das instâncias resolvidas (flag `pass@1`) e registra um *log* no console documentando o fator de desbalanceamento da amostra.
+
+
+2. **Teste de Normalidade (Shapiro-Wilk):**
+* Aplica a função do teste de Shapiro-Wilk iterativamente sobre o vetor de variáveis contínuas.
+* O algoritmo afere a distribuição dos dados (verificando a ausência de normalidade) para justificar de forma programática o chaveamento para a Correlação de Postos de Spearman (método não-paramétrico) nas etapas seguintes.
+
+
+3. **Cálculo das Matrizes Estatísticas:**
+* Processa a correlação bivariada utilizando o método de Spearman para todas as combinações de variáveis mapeadas.
+* Computa duas matrizes bidimensionais resultantes: a matriz de coeficientes de correlação ($\rho$) e a matriz de significância estatística correspondente (*p-values*).
+
+
+4. **Geração de Artefatos e *Logging* (*Output*):**
+* Persiste as matrizes calculadas em formato tabular nos arquivos `matriz_correlacao_spearman.csv` e `matriz_p_values_spearman.csv`.
+* Renderiza a matriz de correlação espacialmente e exporta o gráfico como `heatmap_correlacao.png`.
+* Ordena e imprime na saída padrão (console) o subconjunto de correlações atreladas diretamente à eficácia funcional (`pass@1`), aplicando um filtro visual para sinalizar quais variáveis atingiram o limiar de significância estatística estabelecido.
