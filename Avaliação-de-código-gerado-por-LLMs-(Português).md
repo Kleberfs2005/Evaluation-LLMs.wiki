@@ -226,6 +226,17 @@ Cada métrica utiliza uma escala de 1 a 3. A classificação segue regras de inf
 
 O processamento também produz uma justificativa curta (`just_*`) para cada métrica, permitindo a auditoria por amostragem e a verificação da aderência do processo de julgamento aos critérios definidos.
 
+#### Métrica de Consistência
+
+Além das três métricas ordinais mencionadas anteriormente, o script calcula `M_coerencia` localmente, sem a necessidade de uma chamada de API adicional. Essa métrica avalia a consistência interna da saída do avaliador original, sinalizando qualquer contradição entre o veredicto de resolução do problema (`resolve_issue`) e o nível de confiança atribuído a ele (`score_confianca`). Ela é utilizada para fins de auditoria e não integra o conjunto de métricas de qualidade extraídas do `raciocinio_analitico`.
+
+A métrica `M_coerencia` é binária (0 ou 1), conforme definido pela função `calcular_m_coerencia(resolve_issue, score_confianca)`:
+
+| Valor | Classificação | Condição |
+|---|---|---|
+| `0` | Inconsistente | O problema é marcado como resolvido (`resolve_issue` é `True`) e o nível de confiança atribuído é baixo (`score_confianca <= 2`). |
+| `1` | Consistente | Todos os demais casos. |
+
 #### Prompt de Extração
 
 O prompt utilizado para a extração estabelece inferência restrita e saída estruturada, conforme apresentado abaixo:
