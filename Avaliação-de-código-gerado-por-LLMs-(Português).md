@@ -106,8 +106,9 @@ Os dados extraídos são consolidados em estruturas tabulares e exportados em do
 Os arquivos resultantes são armazenados na unidade `G:`, mantendo uma cópia estruturada das métricas produzidas pelo SonarQube e permitindo que os resultados das 500 instâncias sejam posteriormente utilizados nas etapas de análise estatística e correlação com os demais dados do experimento.
 
 **Arquivos gerados:**
-- `metricas_swebench.csv`
-- `metricas_swebench.json`
+- `metricas_completas_swebench.csv`
+- `metricas_completas_swebench.jso`
+- `erros_extracao_completa.log`
 
 > 📄 **Script de execução:** `DT03-Export.py`
 
@@ -323,7 +324,7 @@ Este script atua como um *pipeline* de integração (ETL), consolidando as métr
 
 
 3. **Mapeamento de Dados Funcionais (`pass@1`)**
-* Processa o artefato de validação dos testes funcionais. Aplica codificação binária (*boolean encoding*) para o status de resolução: `1` (resolvido com sucesso) e `0` (falha).
+* Processa o artefato de validação dos testes funcionais. Aplica codificação binária (*boolean encoding*) para o status de resolução: `1` (resolvido com sucesso) e `0` (falha). O arquivo (results.json) de referência foi extraído em: https://github.com/shawnlewis/swebench-experiments/blob/main/evaluation/verified/20240402_rag_gpt4/results/results.json. Ele foi renomeado para "results-20240402_rag_gpt4.json".
 * **Entrada:** Arquivo JSON de resultados de execução.
 
 
