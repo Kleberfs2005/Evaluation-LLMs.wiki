@@ -380,4 +380,4 @@ Durante a execução, o script compila e exibe quatro blocos analíticos na saí
 * **P-valor:** O índice de significância isolado de cada *feature*.
 
 
-> 📄 **Script de execução:** `Final2-Analis-semant-py`
+> 📄 **Script de execução:** `Final2-Analis-semant.py`
