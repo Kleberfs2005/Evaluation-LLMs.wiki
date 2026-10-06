@@ -325,7 +325,7 @@ This script acts as an integration (ETL) *pipeline*, consolidating the metrics f
 
 
 3. **Functional Data Mapping (`pass@1`)**
-* Processes the functional test validation artifact. Applies *boolean encoding* to the resolution status: `1` (successfully resolved) and `0` (failed).
+* Processes the functional test validation artifact. Applies *boolean encoding* to the resolution status: `1` (successfully resolved) and `0` (failed). The reference file (results.json) was retrieved from: https://github.com/shawnlewis/swebench-experiments/blob/main/evaluation/verified/20240402_rag_gpt4/results/results.json. It was renamed to "results-20240402_rag_gpt4.json". 
 * **Input:** JSON file of execution results.
 
 
