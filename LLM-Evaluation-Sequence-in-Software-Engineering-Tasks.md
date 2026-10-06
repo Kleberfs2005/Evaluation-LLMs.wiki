@@ -226,6 +226,17 @@ Each metric uses a scale from 1 to 3. Classification follows strict inference ru
 
 The processing also produces a short justification (`just_*`) for each metric, enabling audit by sampling and verification that the judgment process adheres to the defined criteria.
 
+#### Consistency Metric
+
+In addition to the three ordinal metrics above, the script computes `M_coerencia` locally, without an additional API call. This metric assesses the internal consistency of the original evaluator's output, flagging any contradiction between the issue-resolution verdict (`resolve_issue`) and the confidence level assigned to it (`score_confianca`). It is used for auditing purposes and is not part of the quality metrics extracted from the `raciocinio_analitico`.
+
+`M_coerencia` is binary (0 or 1), as defined by the `calcular_m_coerencia(resolve_issue, score_confianca)` function:
+
+| Value | Classification | Condition |
+|---|---|---|
+| `0` | Inconsistent | The issue is marked as resolved (`resolve_issue is True`) and the assigned confidence level is low (`score_confianca <= 2`). |
+| `1` | Consistent | All other cases. |
+
 #### Extraction Prompt
 
 The prompt used for extraction enforces strict inference and structured output, as shown below:
@@ -272,6 +283,13 @@ Analytical Reasoning: `{raciocinio_analitico}`
 [END OF PROMPT]
 ```
 
+#### Output Structure
+
+The final JSONL file contains two distinct data blocks:
+
+- **`LLM_Judge_Metrics`** — stores the ordinal metrics (`M_profundidade`, `M_integridade`, `M_defesa`) and their respective short justifications;
+- **`Metadata_Metrics`** — stores the `M_coerencia` result along with the original fields (`resolve_issue_original` and `score_confianca_original`).
+
 #### Metric Processing
 
 The processing script iterates over the 500 instances in `evaluation_results.jsonl`, inserts the `raciocinio_analitico` into the prompt, and sends the request to the model. The implementation uses:
@@ -279,7 +297,7 @@ The processing script iterates over the 500 instances in `evaluation_results.jso
 - **System Instructions** — evaluation rules and output format isolated from the individual inputs;
 - **Structured output** — `response_mime_type="application/json"` to request JSON responses directly, eliminating the need for regular-expression processing;
 - **Resilience** — `try/except` blocks and progressive *backoff* to handle failures and API rate limits during processing;
-- **Local computation** — Metric 4 (`M_coerencia`) is computed locally by the script, without an additional API call.
+- **Local computation** — the consistency metric (`M_coerencia`) is computed locally by the script, without a new API call.
 
 The result of this processing is the basis for consolidating the semantic metrics and for the multidimensional analysis of the LLM-generated patches.
 
@@ -343,7 +361,7 @@ This script applies the statistical tests to the consolidated data matrix. Its r
 * **Correlation and p-value Analysis:** The script cross-references each metric individually with the `pass@1` identifier. The routine's goal is to compute the correlation and extract the p-value (\(p\text{-value}\)) of each variable, structuring the numeric base that will be exported or plotted for the final analysis of the experiment (identification of \(p < 0.05\)).
 
 > 📄 **Execution script:** `CalcNormal-Spearma.py` <br>
-> 📄 **Generated artifact (output):** `matriz_correlação_spearman.csv`, `matriz_p_values_spearman.csv`, and `figura heatmap.png`
+> 📄 **Generated artifact (output):** `matriz_correlação_spearman.csv`, `matriz_p_values_spearman.csv`, and `figura hotmap.png`
 
 
 ## Step 11: Multidimensional Analysis and Predictive Modeling
@@ -379,4 +397,4 @@ During execution, the script compiles and displays four analytical blocks on sta
 * **P-value:** The isolated significance level of each *feature*.
 
 
-> 📄 **Execution script:** `Final2-3Analis-semant.py`
+> 📄 **Execution script:** `Final2-3Analis-semant-py`
