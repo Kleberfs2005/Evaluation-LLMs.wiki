@@ -272,6 +272,12 @@ Raciocínio Analítico: `{raciocinio_analitico}`
 
 [FIM DO PROMPT]
 ```
+#### Estrutura de Saída
+
+O arquivo JSONL final contém dois blocos de dados distintos:
+
+- **`LLM_Judge_Metrics`** — armazena as métricas ordinais (`M_profundidade`, `M_integridade`, `M_defesa`) e suas respectivas justificativas resumidas;
+- **`Metadata_Metrics`** — armazena o resultado de `M_coerencia` juntamente com os campos originais (`resolve_issue_original` e `score_confianca_original`).
 
 #### Processamento das Métricas
 
