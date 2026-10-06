@@ -106,8 +106,10 @@ The extracted data is consolidated into tabular structures and exported in two f
 The resulting files are stored on the `G:` drive, keeping a structured copy of the metrics produced by SonarQube and allowing the results of the 500 instances to be used later in the statistical analysis and correlation with the experiment's other data.
 
 **Generated files:**
-- `metricas_swebench.csv`
-- `metricas_swebench.json`
+- `metricas_completas_swebench.csv`
+- `metricas_completas_swebench.json`
+- `erros_extracao_completa.log`
+
 
 > 📄 **Execution script:** `DT03-Export.py`
 
