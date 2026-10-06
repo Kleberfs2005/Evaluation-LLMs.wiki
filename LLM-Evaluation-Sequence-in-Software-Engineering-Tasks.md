@@ -343,7 +343,7 @@ This script applies the statistical tests to the consolidated data matrix. Its r
 * **Correlation and p-value Analysis:** The script cross-references each metric individually with the `pass@1` identifier. The routine's goal is to compute the correlation and extract the p-value (\(p\text{-value}\)) of each variable, structuring the numeric base that will be exported or plotted for the final analysis of the experiment (identification of \(p < 0.05\)).
 
 > 📄 **Execution script:** `CalcNormal-Spearma.py` <br>
-> 📄 **Generated artifact (output):** `matriz_correlação_spearman.csv`, `matriz_p_values_spearman.csv`, and `figura hotmap.png`
+> 📄 **Generated artifact (output):** `matriz_correlação_spearman.csv`, `matriz_p_values_spearman.csv`, and `figura heatmap.png`
 
 
 ## Step 11: Multidimensional Analysis and Predictive Modeling
@@ -379,4 +379,4 @@ During execution, the script compiles and displays four analytical blocks on sta
 * **P-value:** The isolated significance level of each *feature*.
 
 
-> 📄 **Execution script:** `Final2-3Analis-semant-py`
+> 📄 **Execution script:** `Final2-3Analis-semant.py`
