@@ -344,7 +344,7 @@ Este script aplica os testes estatísticos na matriz de dados consolidada. Sua f
 * **Análise de Correlação e Valor-p:** O script cruza cada métrica individualmente com o identificador `pass@1`. O objetivo da rotina é calcular a correlação e extrair o valor-p (\(p-value\)) de cada variável, estruturando a base numérica que será exportada ou plotada para a análise final do experimento (identificação de \(p < 0.05\)).
 
 > 📄 **Script de execução:** `CalcNormal-Spearma.py` <br>
-> 📄 **Artefato gerado(saída):** `matriz_correlação_spearman.csv´, `matriz_p_values_spearman.csv´ e `figura hotmap.png´
+> 📄 **Artefato gerado(saída):** `matriz_correlação_spearman.csv´, `matriz_p_values_spearman.csv´ e `figura heatmap.png´
 
 
 ## Etapa 11: Análise Multidimensional e Modelagem Preditiva
