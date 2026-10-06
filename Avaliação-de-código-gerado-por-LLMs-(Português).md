@@ -107,7 +107,7 @@ Os arquivos resultantes são armazenados na unidade `G:`, mantendo uma cópia es
 
 **Arquivos gerados:**
 - `metricas_completas_swebench.csv`
-- `metricas_completas_swebench.jso`
+- `metricas_completas_swebench.json`
 - `erros_extracao_completa.log`
 
 > 📄 **Script de execução:** `DT03-Export.py`
